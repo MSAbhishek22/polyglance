@@ -432,3 +432,28 @@ html[data-motion="low"] .g2-bezel { transform: none !important; }
   .section { padding-top: 52px; }
   .hero { padding-top: 52px; }
 }
+
+/* ---------- walk gallery (winner-pattern pass, 1 Dec 2026) ---------- */
+.walk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.walk-fig {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 14px;
+}
+.walk-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-m);
+}
+.walk-cap { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+.walk-cap strong { color: var(--ink); }
+@media (max-width: 760px) {
+  .walk-grid { grid-template-columns: 1fr; }
+}

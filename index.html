@@ -308,6 +308,105 @@
     </div>
     <p class="note">The build is covered by 38 automated tests: the core maths and screen logic, pinned to a recorded response from the live Polymarket API, plus the Telegram watcher and the board maths, tested with fake state so no test touches the live network. If a fetch fails, the display keeps the last good numbers and says so — it never invents a price.</p>
   </section>
+
+  <!-- WALK -->
+  <section class="section" id="walk">
+    <p class="kicker">The walk</p>
+    <h2>One market, read end to end.</h2>
+    <p class="section-lede">Four screens, one real read, driven on this page on 1 December 2026 against the live Polymarket feed — nothing staged, nothing redrawn. The market is “Will Bitcoin dip to $50,000 by December 31, 2026?” Prices move; when you try it, yours will differ. That is the point of a live read.</p>
+    <div class="walk-grid">
+      <figure class="walk-fig">
+        <img src="walk/01-glance.jpg" alt="The glance feed on the simulated G2 display, with the Bitcoin market line highlighted: 25%, down 5.6 points today" loading="lazy">
+        <figcaption class="walk-cap"><strong>The claim.</strong> The glance feed leads with the day's biggest movers — one line each: the Yes price, the day's move, the question. The Bitcoin line reads 25%, down 5.6 points today.</figcaption>
+      </figure>
+      <figure class="walk-fig">
+        <img src="walk/02-detail.jpg" alt="The Bitcoin market open on the simulated G2 display: Yes 25%, No 75%, today down 5.6, $1.6M volume, ends 1 January" loading="lazy">
+        <figcaption class="walk-cap"><strong>The evidence.</strong> One tap opens the market: Yes 25%, No 75%, $1.6M traded in 24 hours, ends 1 January. That is all the evidence a glance carries — price, move, volume, deadline.</figcaption>
+      </figure>
+      <figure class="walk-fig">
+        <img src="walk/03-bet.jpg" alt="The paper bet confirm screen: bet $10.00 on Yes at 25%, 39.9 shares, under the header 'Paper bet — no real money'" loading="lazy">
+        <figcaption class="walk-cap"><strong>The decision, priced before it is taken.</strong> $10 of paper on Yes at 25% buys 39.9 shares, and the screen says so before you confirm — under a header that reads “Paper bet — no real money”.</figcaption>
+      </figure>
+      <figure class="walk-fig">
+        <img src="walk/04-positions.jpg" alt="The positions screen holding the placed paper bet: 25%, P&amp;L +$0.00, value $10.00, with the notice 'Paper bet placed: $10.00 on Yes'" loading="lazy">
+        <figcaption class="walk-cap"><strong>The position, kept.</strong> One tap confirms, and the position sits on the book at the live price, revalued every 30 seconds. P&amp;L is shown as it is — here +$0.00, because the price has not moved yet.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section" id="results">
+    <p class="kicker">Results</p>
+    <h2>Counted, with the method.</h2>
+    <div class="stats">
+      <div class="stat"><p class="stat-num">38/38</p><p class="stat-label">automated tests pass — core maths and screens 16, board scoring 5, watcher and Telegram helpers 17</p></div>
+      <div class="stat"><p class="stat-num">44/44</p><p class="stat-label">browser QA checks pass — every control on this page driven in Chromium while it talked to the live feed</p></div>
+      <div class="stat"><p class="stat-num">40/40</p><p class="stat-label">markets the API returned on the counted fetch that the app could show honestly — none had to be dropped</p></div>
+      <div class="stat"><p class="stat-num">0</p><p class="stat-label">prices invented by the app — a failed fetch shows the last good numbers, labelled stale</p></div>
+    </div>
+    <p class="note">How these were counted, on 1 December 2026: the test suites run in Node against recorded fixtures, so no test touches the live network. The QA run clicks this page's real buttons and keys in Chromium while the page talks to the live Polymarket API. The market count comes from running the app's own parser over one real API response: a market missing a question, outcomes or a clean price is dropped rather than repaired with a guess — on that fetch, all 40 could be shown.</p>
+  </section>
+
+  <!-- JUDGE PATH -->
+  <section class="section" id="judgepath">
+    <p class="kicker">Demo Day</p>
+    <h2>The two-minute path.</h2>
+    <div class="cards">
+      <article class="card">
+        <p class="step-num">1</p>
+        <h3>Open the simulator</h3>
+        <p>Scroll to “The G2 display, working” and wait for “Live odds loaded”. No account, no key, nothing to install.</p>
+      </article>
+      <article class="card">
+        <p class="step-num">2</p>
+        <h3>Scroll, then tap</h3>
+        <p>↓ Down moves the highlight through the feed — it leads with the day's biggest movers. Stop on any market and tap once: both prices, the day's move, the volume, the end date.</p>
+      </article>
+      <article class="card">
+        <p class="step-num">3</p>
+        <h3>Place the paper bet</h3>
+        <p>Tap the “bet ten on yes” chip, then Tap to confirm. The position lands on the Positions screen and on Your board, valued at the live price. Paper only — the balance starts at $1,000 of paper money.</p>
+      </article>
+      <article class="card">
+        <p class="step-num">4</p>
+        <h3>Read the limits</h3>
+        <p>The counted results are above; the honest limits are below. With two more minutes, copy the Telegram command from the panel under the simulator — it is built for the market on screen.</p>
+      </article>
+    </div>
+    <p class="note">The walk at the top of this page is this same path, screenshotted on 1 December 2026.</p>
+  </section>
+
+  <!-- HONEST LIMITS -->
+  <section class="section" id="limits">
+    <p class="kicker">Honest limits</p>
+    <h2>What it does not claim.</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Paper money only</h3>
+        <p>No wallet, no real orders, no user funds — the event's rules require it and the app is built around it. The prices are live, but a paper position is not a real one.</p>
+      </article>
+      <article class="card">
+        <h3>The Telegram watcher is not running</h3>
+        <p>The bot (@PolyGlanceAlertsBot) exists, and the panel under the simulator builds its /alert commands. But the watcher itself is a small program — the <code>watcher/</code> folder in the repo — that runs only while someone runs it on a machine with the bot token set. It is not hosted anywhere, so right now no closed-app alert is being watched. The start steps are in the project README.</p>
+      </article>
+      <article class="card">
+        <h3>Alerts need the app open</h3>
+        <p>An in-app alert fires only while PolyGlance is in front. The G2 shows nothing while another app is in front, and the app says so rather than pretending otherwise. The watcher exists for exactly that gap — and until it is running, the gap is real.</p>
+      </article>
+      <article class="card">
+        <h3>Not yet run on real glasses</h3>
+        <p>The same core drives the Even Hub adapter, and the adapter's display containers were validated with Even's own SDK validator. The live-host run — inside the Even App or the official simulator, and on a physical G2 — is still owed. Everything on this page was tested in this browser simulator.</p>
+      </article>
+      <article class="card">
+        <h3>Prices are not advice</h3>
+        <p>Odds are market prices. A 25% price is what the market charges, not a promise about what will happen — and nothing here is financial advice.</p>
+      </article>
+      <article class="card">
+        <h3>When the feed fails, it says so</h3>
+        <p>If Polymarket cannot be reached, the display keeps the last good numbers and labels them stale. It never invents a price — but it also cannot show a move that happened while the feed was down.</p>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
